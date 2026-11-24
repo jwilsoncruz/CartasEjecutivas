@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plantillas de cartas comerciales</title>
+<style>
+:root{--bg:#f4f6f9;--sf:#fff;--tx:#1b2430;--mu:#5b6676;--bd:#d9dee6;--ac:#1f4e79;--acx:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12161c;--sf:#1b222b;--tx:#e8edf3;--mu:#9aa6b5;--bd:#303a47;--ac:#6fa8dc;--acx:#0b1520}}
+:root[data-theme="dark"]{--bg:#12161c;--sf:#1b222b;--tx:#e8edf3;--mu:#9aa6b5;--bd:#303a47;--ac:#6fa8dc;--acx:#0b1520}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+h1{font-size:20px;margin:0}
+.ver{font-size:12px;background:var(--ac);color:var(--acx);border-radius:99px;padding:2px 10px;font-weight:600}
+.sp{flex:1}
+.grid{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 10px;text-transform:uppercase;letter-spacing:.04em;color:var(--mu)}
+details.card summary{cursor:pointer;font-weight:600}
+details ol{margin:10px 0 0;padding-left:20px}
+details li{margin-bottom:6px}
+.tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpls button{display:flex;gap:6px;align-items:center;text-align:left;padding:9px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;font-size:13px;cursor:pointer}
+.tpls button.on{border-color:var(--ac);outline:2px solid var(--ac)}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 2px}
+input,textarea{width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px}
+input[type=color]{padding:2px;height:36px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.btn{padding:9px 14px;border-radius:9px;border:1px solid var(--ac);background:var(--ac);color:var(--acx);font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ac)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.pwrap{overflow-x:auto;padding-bottom:8px}
+#paper{background:#fff;color:#1a1a1a;width:100%;min-width:560px;max-width:816px;min-height:1000px;margin:0 auto;padding:36px 44px;display:flex;flex-direction:column;box-shadow:0 2px 14px rgba(0,0,0,.2);font:14px/1.55 Calibri,Carlito,Arial,sans-serif;outline:none}
+.lh{display:flex;align-items:center;gap:16px;padding-bottom:10px;border-bottom:3px solid var(--c)}
+.lg{width:78px;height:78px;flex:none;border:2px solid var(--c);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;background:#eef2f7}
+.lg img{width:100%;height:100%;object-fit:contain}
+.nm{flex:1;text-align:right}
+.nm b{display:block;font-size:24px;color:var(--c);text-transform:uppercase}
+.nm i{color:#595959}
+#paper p{margin:0 0 11px;text-align:justify}
+#paper p.l{text-align:left;margin:0}
+.tb{width:100%;border-collapse:collapse;margin:4px 0 12px;font-size:13px}
+.tb th{background:var(--c);color:#fff;padding:6px 8px;text-align:left}
+.tb td{border:1px solid #c9ced6;padding:5px 8px}
+.tb .r{text-align:right}
+.ft{margin-top:auto;border-top:2px solid var(--c);padding-top:6px;text-align:center;font-size:12px;color:#595959}
+.ft b{color:var(--c)}
+.foot{color:var(--mu);font-size:12px;text-align:center;margin-top:8px}
+@media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:absolute;left:0;top:0;max-width:none;box-shadow:none}.noprint{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top noprint">
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.0</span><span class="sp"></span>
+</header>
+
+<details class="card noprint" id="qs" open>
+ <summary>⚡ Inicio rápido (4 pasos)</summary>
+ <ol>
+  <li>Completa los <b>datos de tu empresa</b>: logo, slogan, dirección, teléfonos y firma. Se guardan en tu navegador.</li>
+  <li>Elige una <b>plantilla</b>: auspicio, cotización, presupuesto, publicidad y más.</li>
+  <li>Llena los campos: la carta se actualiza sola. También puedes hacer clic y escribir directamente sobre ella.</li>
+  <li>Pulsa <b>Imprimir / PDF</b> o <b>Copiar texto</b> para pegarlo en Word o en un correo.</li>
+ </ol>
+ <p style="color:var(--mu);font-size:13px;margin:8px 0 0">Nota: si cambias un campo después de editar la carta a mano, el texto de esa plantilla se regenera.</p>
+</details>
+
+<div class="grid">
+<div class="noprint">
+ <details class="card" open><summary>1 · Datos de mi empresa</summary><p style="color:var(--mu);font-size:12px;margin:6px 0 0">Logo, slogan, dirección, teléfonos, web y firma. Se guardan en este navegador.</p><div id="co"></div></details>
+ <div class="card"><h2>2 · Plantilla</h2><div class="tpls" id="tpls"></div></div>
+ <div class="card"><h2>3 · Datos de la carta</h2><div id="fields"></div><div id="rowbtn" class="row" style="margin-top:10px"></div></div>
+</div>
+<div>
+ <div class="bar noprint">
+  <button class="btn" id="bp">🖨️ Imprimir / PDF</button>
+  <button class="btn sec" id="bc">📋 Copiar texto</button>
+  <button class="btn sec" id="br">↺ Restablecer plantilla</button>
+  <span id="msg" style="align-self:center;color:var(--mu);font-size:13px"></span>
+ </div>
+ <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.0</div>
+</div>
+</div>
+</div>
+
+<script>
+var CO={name:"Nombre de la Empresa",slogan:"Aquí va el slogan de su empresa",city:"Ciudad",addr:"Av. Nombre N° 000, Zona",tel:"Tel.: (000) 000-0000 | Cel.: +000 0000 0000",web:"www.empresa.com",mail:"correo@empresa.com",signer:"Nombre y Apellido",role:"Cargo",cur:"Bs.",color:"#1f4e79",logo:""};
+var CF=[["name","Nombre de la empresa"],["slogan","Slogan"],["city","Ciudad (para la fecha)"],["addr","Dirección"],["tel","Teléfonos"],["web","Sitio web"],["mail","Correo"],["signer","Firma: nombre"],["role","Firma: cargo"],["cur","Moneda (Bs., USD…)"]];
+try{var s=localStorage.getItem("plt_co");if(s)Object.assign(CO,JSON.parse(s));}catch(e){}
+
+var ITEMS={
+ cot:[["Producto o servicio 1",2,100],["Producto o servicio 2",1,250]],
+ pre:[["Diseño y planificación",1,500],["Ejecución",1,1500],["Materiales",1,800]],
+ pub:[["Plan básico (1 mes)",1,600],["Plan intermedio (3 meses)",1,1500],["Plan premium (6 meses)",1,2700]]
+};
+var T=[
+ {n:"Solicitud de auspicio",i:"🤝",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o institución"],["evento","Evento o proyecto"],["fecha","Fecha del evento"],["lugar","Lugar"],["pub","Público esperado","500 personas"],["benef","Beneficios para el auspiciante","logo en material impreso y digital, mención en el evento y espacio publicitario"]],
+  a:function(g){return "Solicitud de auspicio: "+g("evento")},
+  p:function(g){return [["Reciba un cordial saludo de parte de "+CO.name+". Nos dirigimos a usted para presentarle "+g("evento")+", que se realizará el "+g("fecha")+" en "+g("lugar")+" y contará con aproximadamente "+g("pub")+".","Por la trayectoria de "+g("ent")+", nos gustaría invitarla a ser auspiciador oficial. A cambio ofrecemos: "+g("benef")+".","Adjuntamos el dossier con los niveles de auspicio y quedamos atentos para coordinar una reunión en el horario que le resulte más conveniente."],[]]}},
+ {n:"Cotización",i:"💲",tb:"cot",f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o cliente"],["valid","Validez de la oferta","15 días calendario"],["pago","Forma de pago","50 % de anticipo y saldo contra entrega"],["entrega","Plazo de entrega","7 días hábiles"]],
+  a:function(){return "Cotización"},
+  p:function(g){return [["Agradecemos su interés en nuestros productos y servicios. Según su solicitud, presentamos la siguiente cotización para "+g("ent")+":"],["Validez de la oferta: "+g("valid")+". Forma de pago: "+g("pago")+". Plazo de entrega: "+g("entrega")+".","Quedamos a su disposición para cualquier consulta o ajuste que requiera."]]}},
+ {n:"Presupuesto",i:"🧾",tb:"pre",f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o cliente"],["proy","Proyecto o trabajo"],["plazo","Plazo de ejecución","30 días calendario"]],
+  a:function(g){return "Presupuesto: "+g("proy")},
+  p:function(g){return [["Presentamos el presupuesto detallado para "+g("proy")+", elaborado según los requerimientos conversados con "+g("ent")+":"],["El plazo estimado de ejecución es de "+g("plazo")+". Los valores son referenciales y se confirmarán al aprobar el alcance del trabajo.","Esperamos su confirmación para dar inicio al proyecto."]]}},
+ {n:"Propuesta publicitaria",i:"📣",tb:"pub",f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o cliente"],["medio","Medios","redes sociales, radio y vía pública"],["alcance","Alcance estimado","50.000 personas por mes"]],
+  a:function(){return "Propuesta de publicidad"},
+  p:function(g){return [["Nos complace presentarle nuestra propuesta publicitaria en "+g("medio")+" para "+g("ent")+", con un alcance estimado de "+g("alcance")+". Los planes disponibles son:"],["Cada plan incluye diseño de las piezas, publicación y un informe de resultados. Con gusto adaptamos la propuesta a su presupuesto y objetivos comerciales."]]}},
+ {n:"Solicitud de reunión",i:"📅",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o institución"],["motivo","Motivo de la reunión"],["fecha","Fecha y hora sugeridas"]],
+  a:function(){return "Solicitud de reunión"},
+  p:function(g){return [["Reciba un cordial saludo de parte de "+CO.name+". Mediante la presente solicitamos una reunión con usted para tratar el siguiente tema: "+g("motivo")+".","Proponemos la fecha "+g("fecha")+", aunque nos adaptamos a su disponibilidad. La reunión no tomará más de 30 minutos.","Agradecemos de antemano su atención y su tiempo."],[]]}},
+ {n:"Presentación comercial",i:"🏢",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o institución"],["serv","Productos o servicios que ofrece"]],
+  a:function(){return "Presentación de empresa y servicios"},
+  p:function(g){return [[CO.name+" es una empresa dedicada a "+g("serv")+", con el compromiso de brindar calidad, cumplimiento y atención personalizada.","Nos gustaría conocer las necesidades de "+g("ent")+" y presentarle una propuesta a la medida. Adjuntamos nuestro portafolio de servicios.","Quedamos atentos a su respuesta para coordinar una visita o una llamada."],[]]}},
+ {n:"Agradecimiento",i:"🙏",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o institución"],["motivo","Motivo del agradecimiento","su valioso apoyo"]],
+  a:function(){return "Carta de agradecimiento"},
+  p:function(g){return [["En nombre de "+CO.name+", queremos expresarle nuestro más sincero agradecimiento por "+g("motivo")+".","Contribuciones como la de "+g("ent")+" nos motivan a seguir adelante y a mejorar cada día. Esperamos contar con usted en futuras oportunidades."],[]]}},
+ {n:"Recordatorio de pago",i:"⏰",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o cliente"],["fact","N° de factura o concepto"],["monto","Monto adeudado"],["venc","Fecha de vencimiento"]],
+  a:function(g){return "Recordatorio de pago: "+g("fact")},
+  p:function(g){return [["Le saludamos cordialmente. Según nuestros registros, la factura o concepto "+g("fact")+", por un monto de "+CO.cur+" "+g("monto")+", venció el "+g("venc")+" y aún figura como pendiente de pago.","Le solicitamos regularizar el pago a la brevedad. Si ya lo realizó, le agradecemos enviarnos el comprobante para actualizar nuestros registros.","Para cualquier aclaración, estamos a su disposición."],[]]}}
+];
+
+var cur=0,V={},ITM={};
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function num(x){var n=parseFloat(String(x).replace(/\s/g,"").replace(",","."));return isNaN(n)?0:n}
+function fmt(n){return n.toLocaleString("es",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function init(){T.forEach(function(t,k){V[k]={};t.f.forEach(function(f){V[k][f[0]]=f[2]||""});});for(var k in ITEMS)ITM[k]=ITEMS[k].map(function(r){return r.slice()})}
+function $(id){return document.getElementById(id)}
+
+function tplButtons(){$("tpls").innerHTML=T.map(function(t,k){return '<button data-k="'+k+'" class="'+(k==cur?"on":"")+'"><span>'+t.i+'</span>'+t.n+'</button>'}).join("")}
+function fieldForm(){
+ var t=T[cur];
+ $("fields").innerHTML=t.f.map(function(f){return '<label>'+f[1]+'</label><input data-f="'+f[0]+'" value="'+esc(V[cur][f[0]])+'">'}).join("");
+ $("rowbtn").innerHTML=t.tb?'<button class="btn sec" id="ar">+ Fila</button><button class="btn sec" id="dr">− Fila</button>':"";
+}
+function coForm(){
+ $("co").innerHTML=CF.map(function(f){return '<label>'+f[1]+'</label><input data-c="'+f[0]+'" value="'+esc(CO[f[0]])+'">'}).join("")+
+ '<div class="row"><div><label>Color</label><input type="color" id="col" value="'+CO.color+'"></div><div><label>Logo (imagen)</label><input type="file" id="lgf" accept="image/*"></div></div>';
+}
+function save(){try{localStorage.setItem("plt_co",JSON.stringify(CO))}catch(e){}}
+
+function render(){
+ var t=T[cur],v=V[cur],L={};
+ t.f.forEach(function(f){L[f[0]]=f[1]});
+ var g=function(k){var x=(v[k]||"").trim();return x?esc(x):"["+esc(L[k])+"]"};
+ var pr=t.p(g),h="";
+ var d=new Date().toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"});
+ h+='<div class="lh"><div class="lg">'+(CO.logo?'<img alt="Logo" src="'+CO.logo+'">':"LOGO")+'</div><div class="nm"><b>'+esc(CO.name)+'</b><i>'+esc(CO.slogan)+'</i></div></div>';
+ h+='<p class="l" style="text-align:right;margin:22px 0 18px">'+esc(CO.city)+", "+d+'</p>';
+ h+='<p class="l">Señor(a):</p><p class="l"><b>'+g("dest")+'</b></p><p class="l">'+g("cargo")+'</p><p class="l">'+g("ent")+'</p><p class="l" style="margin-bottom:16px">Presente.-</p>';
+ h+='<p class="l" style="margin-bottom:16px"><b>Asunto: '+t.a(g)+'</b></p><p class="l" style="margin-bottom:12px">De mi consideración:</p>';
+ pr[0].forEach(function(x){h+="<p>"+x+"</p>"});
+ if(t.tb)h+=table(t.tb);
+ pr[1].forEach(function(x){h+="<p>"+x+"</p>"});
+ h+='<p class="l" style="margin:8px 0 6px">Sin otro particular, me despido con las consideraciones más distinguidas.</p><p class="l" style="margin-bottom:56px">Atentamente,</p>';
+ h+='<p class="l">______________________________</p><p class="l"><b>'+esc(CO.signer)+'</b></p><p class="l" style="color:#595959">'+esc(CO.role)+'</p><p class="l" style="color:#595959">'+esc(CO.name)+'</p>';
+ h+='<div class="ft">'+esc(CO.addr)+" · "+esc(CO.city)+"<br>"+esc(CO.tel)+'<br><b>'+esc(CO.mail)+" | "+esc(CO.web)+"</b></div>";
+ var p=$("paper");p.style.setProperty("--c",CO.color);p.innerHTML=h;
+}
+function table(k){
+ var it=ITM[k],tot=0,rows=it.map(function(r,i){var s=num(r[1])*num(r[2]);tot+=s;
+  return '<tr><td contenteditable data-i="'+i+'" data-k="0">'+esc(r[0])+'</td><td class="r" contenteditable data-i="'+i+'" data-k="1">'+esc(r[1])+'</td><td class="r" contenteditable data-i="'+i+'" data-k="2">'+esc(r[2])+'</td><td class="r" data-s="'+i+'">'+fmt(s)+'</td></tr>'}).join("");
+ return '<table class="tb"><thead><tr><th>Descripción</th><th class="r">Cant.</th><th class="r">P. unitario</th><th class="r">Subtotal</th></tr></thead><tbody>'+rows+'</tbody><tfoot><tr><td colspan="3" class="r"><b>TOTAL ('+esc(CO.cur)+')</b></td><td class="r" id="tot"><b>'+fmt(tot)+'</b></td></tr></tfoot></table>';
+}
+function note(m){$("msg").textContent=m;setTimeout(function(){$("msg").textContent=""},3500)}
+
+document.addEventListener("click",function(e){
+ var b=e.target.closest("button");if(!b)return;
+ if(b.dataset.k!==undefined&&b.parentNode.id=="tpls"){cur=+b.dataset.k;tplButtons();fieldForm();render();return}
+ var k=T[cur].tb;
+ if(b.id=="ar"&&k){ITM[k].push(["Nuevo ítem",1,0]);render()}
+ if(b.id=="dr"&&k&&ITM[k].length>1){ITM[k].pop();render()}
+ if(b.id=="br"){V[cur]={};T[cur].f.forEach(function(f){V[cur][f[0]]=f[2]||""});if(k)ITM[k]=ITEMS[k].map(function(r){return r.slice()});fieldForm();render()}
+ if(b.id=="bp"){try{window.print()}catch(x){note("Usa Ctrl+P para imprimir")}}
+ if(b.id=="bc"){var tx=$("paper").innerText;
+  var ok=function(){note("Texto copiado ✓")};
+  var fb=function(){try{var r=document.createRange();r.selectNodeContents($("paper"));var s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand("copy");s.removeAllRanges();ok()}catch(x){note("Selecciona la carta y copia con Ctrl+C")}};
+  try{navigator.clipboard.writeText(tx).then(ok,fb)}catch(x){fb()}}
+});
+document.addEventListener("input",function(e){
+ var el=e.target;
+ if(el.dataset.f){V[cur][el.dataset.f]=el.value;render();return}
+ if(el.dataset.c){CO[el.dataset.c]=el.value;save();render();return}
+ if(el.id=="col"){CO.color=el.value;save();render();return}
+ var c=el.closest&&el.closest("[data-k][data-i]");
+ if(c&&T[cur].tb){var it=ITM[T[cur].tb],i=+c.dataset.i;it[i][+c.dataset.k]=c.textContent;
+  var tot=0;it.forEach(function(r,j){var s=num(r[1])*num(r[2]);tot+=s;var cell=document.querySelector('[data-s="'+j+'"]');if(cell)cell.textContent=fmt(s)});
+  $("tot").innerHTML="<b>"+fmt(tot)+"</b>"}
+});
+document.addEventListener("change",function(e){
+ if(e.target.id!="lgf"||!e.target.files[0])return;
+ var fr=new FileReader();
+ fr.onload=function(){var im=new Image();im.onload=function(){
+  var m=240,sc=Math.min(1,m/Math.max(im.width,im.height)),cv=document.createElement("canvas");
+  cv.width=im.width*sc;cv.height=im.height*sc;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  CO.logo=cv.toDataURL("image/png");save();render()};im.src=fr.result};
+ fr.readAsDataURL(e.target.files[0]);
+});
+init();tplButtons();fieldForm();coForm();render();
+</script>
+</body>
+</html>

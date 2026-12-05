@@ -50,41 +50,50 @@ input[type=color]{padding:2px;height:36px}
 .ft{margin-top:auto;border-top:2px solid var(--c);padding-top:6px;text-align:center;font-size:12px;color:#595959}
 .ft b{color:var(--c)}
 .foot{color:var(--mu);font-size:12px;text-align:center;margin-top:8px}
+.focus .grid{grid-template-columns:1fr}
+.focus #side,.focus #qs{display:none}
+.focus #paper{max-width:980px;font-size:15px}
+select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px;max-width:100%}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:absolute;left:0;top:0;max-width:none;box-shadow:none}.noprint{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="top noprint">
- <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.0</span><span class="sp"></span>
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.2</span><span class="sp"></span>
 </header>
 
 <details class="card noprint" id="qs" open>
- <summary>⚡ Inicio rápido (4 pasos)</summary>
+ <summary>⚡ Inicio rápido (6 pasos)</summary>
  <ol>
   <li>Completa los <b>datos de tu empresa</b>: logo, slogan, dirección, teléfonos y firma. Se guardan en tu navegador.</li>
   <li>Elige una <b>plantilla</b>: auspicio, cotización, presupuesto, publicidad y más.</li>
   <li>Llena los campos: la carta se actualiza sola. También puedes hacer clic y escribir directamente sobre ella.</li>
+  <li>Cuando termines de configurar, pulsa <b>Listo: ocultar configuración</b> para ver la carta más grande. Vuelve a mostrarla con el botón ⚙️.</li>
+  <li>Para reutilizar una carta, escribe un nombre y pulsa <b>Guardar como plantilla</b>. Luego la encuentras en <b>Mis plantillas</b>.</li>
   <li>Pulsa <b>Imprimir / PDF</b> o <b>Copiar texto</b> para pegarlo en Word o en un correo.</li>
  </ol>
  <p style="color:var(--mu);font-size:13px;margin:8px 0 0">Nota: si cambias un campo después de editar la carta a mano, el texto de esa plantilla se regenera.</p>
 </details>
 
 <div class="grid">
-<div class="noprint">
- <details class="card" open><summary>1 · Datos de mi empresa</summary><p style="color:var(--mu);font-size:12px;margin:6px 0 0">Logo, slogan, dirección, teléfonos, web y firma. Se guardan en este navegador.</p><div id="co"></div></details>
+<div class="noprint" id="side">
+ <details class="card" open><summary>1 · Datos de mi empresa</summary><p style="color:var(--mu);font-size:12px;margin:6px 0 0">Logo, slogan, dirección, teléfonos, web y firma. Se guardan en este navegador.</p><div id="co"></div><button class="btn" id="hc" style="margin-top:12px;width:100%">✔ Listo: ocultar configuración</button></details>
  <div class="card"><h2>2 · Plantilla</h2><div class="tpls" id="tpls"></div></div>
  <div class="card"><h2>3 · Datos de la carta</h2><div id="fields"></div><div id="rowbtn" class="row" style="margin-top:10px"></div></div>
+ <div class="card"><h2>Mis plantillas guardadas</h2><div id="sv"></div></div>
 </div>
 <div>
  <div class="bar noprint">
+  <button class="btn sec" id="tg">👁️ Ocultar configuración</button>
   <button class="btn" id="bp">🖨️ Imprimir / PDF</button>
   <button class="btn sec" id="bc">📋 Copiar texto</button>
   <button class="btn sec" id="br">↺ Restablecer plantilla</button>
+  <input id="sn" placeholder="Nombre para guardar" style="width:170px"><button class="btn sec" id="bs">💾 Guardar como plantilla</button><select id="ss"><option value="">📂 Mis plantillas…</option></select>
   <span id="msg" style="align-self:center;color:var(--mu);font-size:13px"></span>
  </div>
  <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
- <div class="foot noprint">Plantillas de cartas comerciales · versión 1.0</div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.2</div>
 </div>
 </div>
 </div>
@@ -123,7 +132,10 @@ var T=[
   p:function(g){return [["En nombre de "+CO.name+", queremos expresarle nuestro más sincero agradecimiento por "+g("motivo")+".","Contribuciones como la de "+g("ent")+" nos motivan a seguir adelante y a mejorar cada día. Esperamos contar con usted en futuras oportunidades."],[]]}},
  {n:"Recordatorio de pago",i:"⏰",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o cliente"],["fact","N° de factura o concepto"],["monto","Monto adeudado"],["venc","Fecha de vencimiento"]],
   a:function(g){return "Recordatorio de pago: "+g("fact")},
-  p:function(g){return [["Le saludamos cordialmente. Según nuestros registros, la factura o concepto "+g("fact")+", por un monto de "+CO.cur+" "+g("monto")+", venció el "+g("venc")+" y aún figura como pendiente de pago.","Le solicitamos regularizar el pago a la brevedad. Si ya lo realizó, le agradecemos enviarnos el comprobante para actualizar nuestros registros.","Para cualquier aclaración, estamos a su disposición."],[]]}}
+  p:function(g){return [["Le saludamos cordialmente. Según nuestros registros, la factura o concepto "+g("fact")+", por un monto de "+CO.cur+" "+g("monto")+", venció el "+g("venc")+" y aún figura como pendiente de pago.","Le solicitamos regularizar el pago a la brevedad. Si ya lo realizó, le agradecemos enviarnos el comprobante para actualizar nuestros registros.","Para cualquier aclaración, estamos a su disposición."],[]]}},
+ {n:"Carta en blanco",i:"📄",tb:null,f:[["dest","Nombre del destinatario"],["cargo","Cargo"],["ent","Empresa o institución"],["asunto","Asunto"]],
+  a:function(g){return g("asunto")},
+  p:function(g){return [['<span style="display:block;min-height:300px">&nbsp;</span>'],[]]}}
 ];
 
 var cur=0,V={},ITM={};
@@ -152,7 +164,7 @@ function render(){
  var pr=t.p(g),h="";
  var d=new Date().toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"});
  h+='<div class="lh"><div class="lg">'+(CO.logo?'<img alt="Logo" src="'+CO.logo+'">':"LOGO")+'</div><div class="nm"><b>'+esc(CO.name)+'</b><i>'+esc(CO.slogan)+'</i></div></div>';
- h+='<p class="l" style="text-align:right;margin:22px 0 18px">'+esc(CO.city)+", "+d+'</p>';
+ h+='<p class="l dt" style="text-align:right;margin:22px 0 18px">'+esc(CO.city)+", "+d+'</p>';
  h+='<p class="l">Señor(a):</p><p class="l"><b>'+g("dest")+'</b></p><p class="l">'+g("cargo")+'</p><p class="l">'+g("ent")+'</p><p class="l" style="margin-bottom:16px">Presente.-</p>';
  h+='<p class="l" style="margin-bottom:16px"><b>Asunto: '+t.a(g)+'</b></p><p class="l" style="margin-bottom:12px">De mi consideración:</p>';
  pr[0].forEach(function(x){h+="<p>"+x+"</p>"});
@@ -177,6 +189,10 @@ document.addEventListener("click",function(e){
  if(b.id=="ar"&&k){ITM[k].push(["Nuevo ítem",1,0]);render()}
  if(b.id=="dr"&&k&&ITM[k].length>1){ITM[k].pop();render()}
  if(b.id=="br"){V[cur]={};T[cur].f.forEach(function(f){V[cur][f[0]]=f[2]||""});if(k)ITM[k]=ITEMS[k].map(function(r){return r.slice()});fieldForm();render()}
+ if(b.id=="bs"){saveTpl();return}
+ if(b.dataset.u!==undefined){useTpl(+b.dataset.u);return}
+ if(b.dataset.d!==undefined){if(b.dataset.cf!="1"){b.dataset.cf="1";b.textContent="¿Seguro?";return}SV.splice(+b.dataset.d,1);persist();renderSaved();return}
+ if(b.id=="hc"||b.id=="tg"){var fc=document.body.classList.toggle("focus");$("tg").textContent=fc?"⚙️ Mostrar configuración":"👁️ Ocultar configuración";if(fc)window.scrollTo(0,0);return}
  if(b.id=="bp"){try{window.print()}catch(x){note("Usa Ctrl+P para imprimir")}}
  if(b.id=="bc"){var tx=$("paper").innerText;
   var ok=function(){note("Texto copiado ✓")};
@@ -202,7 +218,28 @@ document.addEventListener("change",function(e){
   CO.logo=cv.toDataURL("image/png");save();render()};im.src=fr.result};
  fr.readAsDataURL(e.target.files[0]);
 });
-init();tplButtons();fieldForm();coForm();render();
+var SV=[];try{SV=JSON.parse(localStorage.getItem("plt_saved")||"[]")}catch(e){}
+function persist(){try{localStorage.setItem("plt_saved",JSON.stringify(SV))}catch(e){note("No se pudo guardar en este navegador")}}
+function renderSaved(){
+ $("ss").innerHTML='<option value="">📂 Mis plantillas…</option>'+SV.map(function(s,i){return '<option value="'+i+'">'+esc(s.name)+'</option>'}).join("");
+ $("sv").innerHTML=SV.length?SV.map(function(s,i){return '<div class="row" style="align-items:center;margin-bottom:6px"><span style="flex:3;font-size:13px">'+esc(s.name)+'</span><button class="btn sec" data-u="'+i+'" style="padding:5px">Usar</button><button class="btn sec" data-d="'+i+'" style="padding:5px">🗑</button></div>'}).join(""):'<span style="color:var(--mu);font-size:13px">Aún no hay plantillas guardadas. Edita una carta y pulsa «Guardar como plantilla».</span>';
+}
+function bodyNodes(){var a=[],n=$("paper").querySelector(".dt");n=n&&n.nextElementSibling;while(n&&!n.classList.contains("ft")){a.push(n);n=n.nextElementSibling}return a}
+function saveTpl(){
+ var nm=$("sn").value.trim()||(T[cur].n+" · "+new Date().toLocaleDateString("es")),k=T[cur].tb;
+ SV.push({name:nm,cur:cur,v:JSON.parse(JSON.stringify(V[cur])),items:k?JSON.parse(JSON.stringify(ITM[k])):null,body:bodyNodes().map(function(n){return n.outerHTML}).join("")});
+ persist();renderSaved();$("sn").value="";note("Plantilla guardada ✓");
+}
+function useTpl(i){
+ var s=SV[i];if(!s)return;
+ cur=s.cur;V[cur]=JSON.parse(JSON.stringify(s.v));var k=T[cur].tb;if(k&&s.items)ITM[k]=JSON.parse(JSON.stringify(s.items));
+ tplButtons();fieldForm();render();
+ bodyNodes().forEach(function(n){n.remove()});
+ $("paper").querySelector(".ft").insertAdjacentHTML("beforebegin",s.body);
+ note("Plantilla cargada ✓");
+}
+document.addEventListener("change",function(e){if(e.target.id=="ss"&&e.target.value!==""){useTpl(+e.target.value);e.target.value=""}});
+init();tplButtons();fieldForm();coForm();render();renderSaved();
 </script>
 </body>
 </html>

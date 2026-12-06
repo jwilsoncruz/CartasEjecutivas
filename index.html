@@ -55,6 +55,9 @@ input[type=color]{padding:2px;height:36px}
 .focus #paper{max-width:980px;font-size:15px}
 .ed{align-items:center;gap:6px}.ed button{padding:6px 10px;min-width:36px}
 .noed #ed{display:none}
+#paper{isolation:isolate}
+@media screen{#paper{position:relative}}
+.wm{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:-1;pointer-events:none;user-select:none;overflow:hidden}
 #paper img.uimg{max-width:100%;height:auto;vertical-align:middle}
 #paper.env{min-height:0;display:block;position:relative;padding:0;overflow:hidden}
 .ev-r{position:absolute;left:4%;top:7%;width:46%;display:flex;gap:10px;align-items:flex-start;font-size:.62em;line-height:1.35;color:#333}
@@ -73,17 +76,18 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
 <body>
 <div class="wrap">
 <header class="top noprint">
- <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.8</span><span class="sp"></span>
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.9</span><span class="sp"></span>
 </header>
 
 <details class="card noprint" id="qs" open>
- <summary>⚡ Inicio rápido (8 pasos)</summary>
+ <summary>⚡ Inicio rápido (9 pasos)</summary>
  <ol>
   <li>Completa los <b>datos de tu empresa</b>: logo, slogan, dirección, teléfonos y firma. Se guardan en tu navegador.</li>
   <li>Elige una <b>plantilla</b>: auspicio, cotización, presupuesto, publicidad y más.</li>
   <li>Llena los campos: la carta se actualiza sola. También puedes hacer clic y escribir directamente sobre ella.</li>
   <li>Cuando termines de configurar, pulsa <b>Listo: ocultar configuración</b> para ver la carta más grande. Vuelve a mostrarla con el botón ⚙️.</li>
   <li>Usa la barra de edición sobre la carta para dar formato al texto (negrita, tamaño, color, listas) e insertar imágenes. Haz clic en una imagen para cambiar su tamaño.</li>
+  <li>En <b>Datos de mi empresa</b> puedes elegir el tratamiento (Sr., Sra., Sres.…) y activar una <b>marca de agua</b> con su visibilidad, tamaño y degradado.</li>
   <li>Para rotular el sobre, pulsa <b>✉️ Modo sobre</b>: el remitente sale de tus datos de empresa y el destinatario de la carta. Agrega la dirección y pulsa Imprimir; la página se ajusta al tamaño del sobre.</li>
   <li>Para reutilizar una carta, escribe un nombre y pulsa <b>Guardar como plantilla</b>. Luego la encuentras en <b>Mis plantillas</b>.</li>
   <li>Pulsa <b>Imprimir / PDF</b> o <b>Copiar texto</b> para pegarlo en Word o en un correo.</li>
@@ -122,7 +126,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
   <input type="file" id="imf" accept="image/*" hidden>
  </div>
  <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
- <div class="foot noprint">Plantillas de cartas comerciales · versión 1.8</div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.9</div>
 </div>
 </div>
 </div>
@@ -183,7 +187,7 @@ function fieldForm(){
 }
 function coForm(){
  $("co").innerHTML=CF.map(function(f){return '<label>'+f[1]+'</label><input data-c="'+f[0]+'" value="'+esc(CO[f[0]])+'">'}).join("")+
- '<div class="row"><div><label>Color</label><input type="color" id="col" value="'+CO.color+'"></div><div><label>Logo (imagen)</label><input type="file" id="lgf" accept="image/*"></div></div>';
+ trSel()+'<div class="row"><div><label>Color</label><input type="color" id="col" value="'+CO.color+'"></div><div><label>Logo (imagen)</label><input type="file" id="lgf" accept="image/*"></div></div>'+wmForm();
 }
 function save(){try{localStorage.setItem("plt_co",JSON.stringify(CO))}catch(e){}}
 
@@ -192,13 +196,13 @@ function render(){
  var t=T[cur],v=V[cur],L={};
  t.f.forEach(function(f){L[f[0]]=f[1]});
  var g=function(k){var x=(v[k]||"").trim();return x?esc(x):"["+esc(L[k])+"]"};
- var pr=t.p(g),h="";
+ var pr=t.p(g),h=wmHTML();
  var cu=(v.cuerpo||"").trim();
  if(cu){var ps=cu.split(/\n+/).map(function(x){return esc(x)});if(t.n=="Carta en blanco")pr=[ps,[]];else pr[1]=pr[1].concat(ps)}
  var d=new Date().toLocaleDateString("es",{day:"numeric",month:"long",year:"numeric"});
  h+='<div class="lh"><div class="lg">'+(CO.logo?'<img alt="Logo" src="'+CO.logo+'">':"LOGO")+'</div><div class="nm"><b>'+esc(CO.name)+'</b><i>'+esc(CO.slogan)+'</i></div></div>';
  h+='<p class="l dt" style="text-align:right;margin:22px 0 18px">'+esc(CO.city)+", "+d+'</p>';
- h+='<p class="l">Señor(a):</p><p class="l"><b>'+g("dest")+'</b></p><p class="l">'+g("cargo")+'</p><p class="l">'+g("ent")+'</p><p class="l" style="margin-bottom:16px">Presente.-</p>';
+ h+=''+trt("p")+'<p class="l"><b>'+g("dest")+'</b></p><p class="l">'+g("cargo")+'</p><p class="l">'+g("ent")+'</p><p class="l" style="margin-bottom:16px">Presente.-</p>';
  h+='<p class="l" style="margin-bottom:16px"><b>Asunto: '+t.a(g)+'</b></p><p class="l" style="margin-bottom:12px">De mi consideración:</p>';
  pr[0].forEach(function(x){h+="<p>"+x+"</p>"});
  if(t.tb)h+=table(t.tb);
@@ -240,6 +244,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("input",function(e){
  var el=e.target;
  if(el.dataset.f){V[cur][el.dataset.f]=el.value;render();return}
+ if(el.dataset.w){var wk=el.dataset.w;WM[wk]=el.type=="checkbox"?el.checked:(el.type=="range"?+el.value:el.value);saveWM();if($("wmo"))$("wmo").textContent=WM.op+"%";if($("wms"))$("wms").textContent=WM.size+"%";applyWM();return}
  if(el.dataset.e){E[el.dataset.e]=el.value;render();return}
  if(el.dataset.c){CO[el.dataset.c]=el.value;save();render();return}
  if(el.id=="col"){CO.color=el.value;save();render();return}
@@ -335,23 +340,54 @@ function envForm(){
 function envRender(){
  var v=V[cur],p=$("paper"),d=function(k){return (v[k]||"").trim()};
  p.style.setProperty("--c",CO.color);
- var h='<div class="ev-r"><div class="lg">'+(CO.logo?'<img alt="Logo" src="'+CO.logo+'">':"LOGO")+'</div><div><b>'+esc(CO.name)+'</b><br><i>'+esc(CO.slogan)+'</i><br>'+esc(CO.addr)+" · "+esc(CO.city)+'<br>'+esc(CO.tel)+'<br>'+esc(CO.mail)+" | "+esc(CO.web)+'</div></div>';
- h+='<div class="ev-d"><div class="ev-l">Señor(a):</div><div class="ev-n">'+(esc(d("dest"))||"[Destinatario]")+'</div>'+(d("cargo")?'<div>'+esc(d("cargo"))+'</div>':"")+(d("ent")?'<div>'+esc(d("ent"))+'</div>':"")+(E.addr.trim()?'<div>'+esc(E.addr.trim()).replace(/\n/g,"<br>")+'</div>':'<div style="color:#888">[Dirección del destinatario]</div>')+(E.tel.trim()?'<div>Tel.: '+esc(E.tel)+'</div>':"")+'</div>';
+ var h=wmHTML()+'<div class="ev-r"><div class="lg">'+(CO.logo?'<img alt="Logo" src="'+CO.logo+'">':"LOGO")+'</div><div><b>'+esc(CO.name)+'</b><br><i>'+esc(CO.slogan)+'</i><br>'+esc(CO.addr)+" · "+esc(CO.city)+'<br>'+esc(CO.tel)+'<br>'+esc(CO.mail)+" | "+esc(CO.web)+'</div></div>';
+ h+='<div class="ev-d">'+trt("e")+'<div class="ev-n">'+(esc(d("dest"))||"[Destinatario]")+'</div>'+(d("cargo")?'<div>'+esc(d("cargo"))+'</div>':"")+(d("ent")?'<div>'+esc(d("ent"))+'</div>':"")+(E.addr.trim()?'<div>'+esc(E.addr.trim()).replace(/\n/g,"<br>")+'</div>':'<div style="color:#888">[Dirección del destinatario]</div>')+(E.tel.trim()?'<div>Tel.: '+esc(E.tel)+'</div>':"")+'</div>';
  if(E.nota.trim())h+='<div class="ev-t">'+esc(E.nota)+'</div>';
  p.innerHTML=h;SR=null;IMS=null;
 }
 document.addEventListener("input",function(e){if(e.target.dataset&&e.target.dataset.e=="size"&&0){}});
 function mkBackup(){
- var t=JSON.stringify({v:1,co:CO,saved:SV});$("bk").value=t;$("bk").select();
+ var t=JSON.stringify({v:1,co:CO,wm:WM,saved:SV});$("bk").value=t;$("bk").select();
  var ok=function(){note("Respaldo copiado ✓")};
  try{navigator.clipboard.writeText(t).then(ok,function(){try{document.execCommand("copy");ok()}catch(y){note("Copia el texto del cuadro con Ctrl+C")}})}catch(x){try{document.execCommand("copy");ok()}catch(y){note("Copia el texto del cuadro con Ctrl+C")}}
 }
 function rsBackup(){
  try{var d=JSON.parse($("bk").value.trim());
-  if(d.co){Object.assign(CO,d.co);save();coForm()}
+  if(d.co){Object.assign(CO,d.co);save()}if(d.wm){Object.assign(WM,d.wm);saveWM()}coForm();
   if(d.saved){d.saved.forEach(function(s){if(!SV.some(function(x){return x.name==s.name}))SV.push(s)});persist()}
   renderSaved();render();note("Respaldo restaurado ✓");
  }catch(x){note("El texto del respaldo no es válido")}
+}
+var WM={on:false,src:"logo",img:"",op:12,size:60,grad:"radial"};
+try{var sw=localStorage.getItem("plt_wm");if(sw)Object.assign(WM,JSON.parse(sw))}catch(e){}
+function saveWM(){try{localStorage.setItem("plt_wm",JSON.stringify(WM))}catch(e){note("No se pudo guardar la marca de agua")}}
+function wmHTML(){
+ if(!WM.on)return "";
+ var s=WM.src=="img"?WM.img:CO.logo;if(!s)return "";
+ var m={radial:"radial-gradient(closest-side,#000 35%,transparent 100%)",down:"linear-gradient(#000 25%,transparent)",up:"linear-gradient(transparent,#000 75%)"}[WM.grad],ms=m?"-webkit-mask-image:"+m+";mask-image:"+m+";":"";
+ return '<div class="wm" contenteditable="false"><img alt="" src="'+s+'" style="width:'+WM.size+'%;max-height:90%;object-fit:contain;opacity:'+(WM.op/100)+';'+ms+'"></div>';
+}
+function applyWM(){var p=$("paper"),o=p.querySelector(".wm");if(o)o.remove();var h=wmHTML();if(h)p.insertAdjacentHTML("afterbegin",h)}
+function wmForm(){
+ var o=function(v,l,c){return '<option value="'+v+'"'+(c==v?" selected":"")+'>'+l+'</option>'};
+ return '<hr style="border:0;border-top:1px solid var(--bd);margin:12px 0"><label><input type="checkbox" data-w="on"'+(WM.on?" checked":"")+' style="width:auto"> Activar marca de agua</label>'+
+ '<label>Imagen de la marca de agua</label><select data-w="src" style="width:100%">'+o("logo","Usar mi logo",WM.src)+o("img","Usar otra imagen",WM.src)+'</select><input type="file" id="wmf" accept="image/*" style="margin-top:6px">'+
+ '<label>Visibilidad / intensidad: <b id="wmo">'+WM.op+'%</b></label><input type="range" data-w="op" min="3" max="60" value="'+WM.op+'">'+
+ '<label>Tamaño: <b id="wms">'+WM.size+'%</b></label><input type="range" data-w="size" min="20" max="100" value="'+WM.size+'">'+
+ '<label>Degradado</label><select data-w="grad" style="width:100%">'+o("none","Sin degradado",WM.grad)+o("radial","Suave en los bordes",WM.grad)+o("down","Se desvanece hacia abajo",WM.grad)+o("up","Se desvanece hacia arriba",WM.grad)+'</select>';
+}
+document.addEventListener("change",function(e){
+ var t=e.target;if(t.id!="wmf"||!t.files[0])return;
+ var fr=new FileReader();fr.onload=function(){var im=new Image();im.onload=function(){
+  var sc=Math.min(1,700/Math.max(im.width,im.height)),cv=document.createElement("canvas");
+  cv.width=Math.round(im.width*sc);cv.height=Math.round(im.height*sc);cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);
+  WM.img=cv.toDataURL("image/png");WM.src="img";WM.on=true;saveWM();coForm();applyWM();note("Marca de agua cargada ✓");
+ };im.src=fr.result};fr.readAsDataURL(t.files[0]);t.value="";
+});
+function trt(k){var t=(CO.treat2||"").trim()||CO.treat||"Señor(a)";if(t=="-")return "";t=esc(t)+":";return k=="p"?'<p class="l">'+t+'</p>':'<div class="ev-l">'+t+'</div>'}
+function trSel(){
+ var L=["Señor(a)","Señor","Señora","Señores","Sr.","Sra.","Sres.","Dr.","Dra.","Lic.","Ing.","Arq.","-"],c=CO.treat||"Señor(a)";
+ return '<label>Tratamiento del destinatario</label><select data-c="treat" style="width:100%">'+L.map(function(x){return '<option value="'+x+'"'+(x==c?" selected":"")+'>'+(x=="-"?"Sin tratamiento":x)+'</option>'}).join("")+'</select><label>Otro tratamiento (opcional, reemplaza al anterior)</label><input data-c="treat2" placeholder="Ej.: Distinguidos señores" value="'+esc(CO.treat2||"")+'">';
 }
 init();tplButtons();fieldForm();coForm();render();renderSaved();
 </script>

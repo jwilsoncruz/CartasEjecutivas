@@ -72,7 +72,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
 <body>
 <div class="wrap">
 <header class="top noprint">
- <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.6</span><span class="sp"></span>
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.7</span><span class="sp"></span>
 </header>
 
 <details class="card noprint" id="qs" open>
@@ -95,7 +95,9 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
  <details class="card" open><summary>1 · Datos de mi empresa</summary><p style="color:var(--mu);font-size:12px;margin:6px 0 0">Logo, slogan, dirección, teléfonos, web y firma. Se guardan en este navegador.</p><div id="co"></div><button class="btn" id="hc" style="margin-top:12px;width:100%">✔ Listo: ocultar configuración</button></details>
  <div class="card"><h2>2 · Plantilla</h2><div class="tpls" id="tpls"></div></div>
  <div class="card"><h2>3 · Datos de la carta</h2><div id="fields"></div><div id="rowbtn" class="row" style="margin-top:10px"></div></div>
- <div class="card"><h2>Mis plantillas guardadas</h2><div id="sv"></div></div>
+ <div class="card"><h2>Mis plantillas guardadas</h2><div id="sv"></div>
+  <label>Respaldo (plantillas + datos de empresa)</label><textarea id="bk" rows="3" placeholder="Aquí aparece el respaldo. Para restaurar, pega aquí el texto y pulsa Restaurar."></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn sec" id="bkc">Copiar respaldo</button><button class="btn sec" id="bkr">Restaurar respaldo</button></div></div>
 </div>
 <div>
  <div class="bar noprint">
@@ -118,7 +120,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
   <input type="file" id="imf" accept="image/*" hidden>
  </div>
  <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
- <div class="foot noprint">Plantillas de cartas comerciales · versión 1.6</div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.7</div>
 </div>
 </div>
 </div>
@@ -220,6 +222,8 @@ document.addEventListener("click",function(e){
  if(b.id=="br"){V[cur]={};T[cur].f.forEach(function(f){V[cur][f[0]]=f[2]||""});if(k)ITM[k]=ITEMS[k].map(function(r){return r.slice()});fieldForm();render()}
  if(b.id=="md"){MODE=MODE=="env"?"carta":"env";fieldForm();render();return}
  if(b.dataset.x){edCmd(b.dataset.x);return}
+ if(b.id=="bkc"){mkBackup();return}
+ if(b.id=="bkr"){rsBackup();return}
  if(b.id=="bs"){saveTpl();return}
  if(b.dataset.u!==undefined){useTpl(+b.dataset.u);return}
  if(b.dataset.d!==undefined){if(b.dataset.cf!="1"){b.dataset.cf="1";b.textContent="¿Seguro?";return}SV.splice(+b.dataset.d,1);persist();renderSaved();return}
@@ -334,6 +338,18 @@ function envRender(){
  p.innerHTML=h;SR=null;IMS=null;
 }
 document.addEventListener("input",function(e){if(e.target.dataset&&e.target.dataset.e=="size"&&0){}});
+function mkBackup(){
+ var t=JSON.stringify({v:1,co:CO,saved:SV});$("bk").value=t;$("bk").select();
+ var ok=function(){note("Respaldo copiado ✓")};
+ try{navigator.clipboard.writeText(t).then(ok,function(){try{document.execCommand("copy");ok()}catch(y){note("Copia el texto del cuadro con Ctrl+C")}})}catch(x){try{document.execCommand("copy");ok()}catch(y){note("Copia el texto del cuadro con Ctrl+C")}}
+}
+function rsBackup(){
+ try{var d=JSON.parse($("bk").value.trim());
+  if(d.co){Object.assign(CO,d.co);save();coForm()}
+  if(d.saved){d.saved.forEach(function(s){if(!SV.some(function(x){return x.name==s.name}))SV.push(s)});persist()}
+  renderSaved();render();note("Respaldo restaurado ✓");
+ }catch(x){note("El texto del respaldo no es válido")}
+}
 init();tplButtons();fieldForm();coForm();render();renderSaved();
 </script>
 </body>

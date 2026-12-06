@@ -54,6 +54,7 @@ input[type=color]{padding:2px;height:36px}
 .focus #side,.focus #qs{display:none}
 .focus #paper{max-width:980px;font-size:15px}
 .ed{align-items:center;gap:6px}.ed button{padding:6px 10px;min-width:36px}
+.noed #ed{display:none}
 #paper img.uimg{max-width:100%;height:auto;vertical-align:middle}
 #paper.env{min-height:0;display:block;position:relative;padding:0;overflow:hidden}
 .ev-r{position:absolute;left:4%;top:7%;width:46%;display:flex;gap:10px;align-items:flex-start;font-size:.62em;line-height:1.35;color:#333}
@@ -72,7 +73,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
 <body>
 <div class="wrap">
 <header class="top noprint">
- <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.7</span><span class="sp"></span>
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.8</span><span class="sp"></span>
 </header>
 
 <details class="card noprint" id="qs" open>
@@ -102,6 +103,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
 <div>
  <div class="bar noprint">
   <button class="btn sec" id="md">✉️ Modo sobre</button>
+  <button class="btn sec" id="te">🛠️ Ocultar herramientas</button>
   <button class="btn sec" id="tg">👁️ Ocultar configuración</button>
   <button class="btn" id="bp">🖨️ Imprimir / PDF</button>
   <button class="btn sec" id="bc">📋 Copiar texto</button>
@@ -120,7 +122,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
   <input type="file" id="imf" accept="image/*" hidden>
  </div>
  <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
- <div class="foot noprint">Plantillas de cartas comerciales · versión 1.7</div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.8</div>
 </div>
 </div>
 </div>
@@ -220,6 +222,7 @@ document.addEventListener("click",function(e){
  if(b.id=="ar"&&k){ITM[k].push(["Nuevo ítem",1,0]);render()}
  if(b.id=="dr"&&k&&ITM[k].length>1){ITM[k].pop();render()}
  if(b.id=="br"){V[cur]={};T[cur].f.forEach(function(f){V[cur][f[0]]=f[2]||""});if(k)ITM[k]=ITEMS[k].map(function(r){return r.slice()});fieldForm();render()}
+ if(b.id=="te"){var hd=document.body.classList.toggle("noed");b.textContent=hd?"🛠️ Mostrar herramientas":"🛠️ Ocultar herramientas";return}
  if(b.id=="md"){MODE=MODE=="env"?"carta":"env";fieldForm();render();return}
  if(b.dataset.x){edCmd(b.dataset.x);return}
  if(b.id=="bkc"){mkBackup();return}

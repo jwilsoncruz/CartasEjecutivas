@@ -55,25 +55,35 @@ input[type=color]{padding:2px;height:36px}
 .focus #paper{max-width:980px;font-size:15px}
 .ed{align-items:center;gap:6px}.ed button{padding:6px 10px;min-width:36px}
 #paper img.uimg{max-width:100%;height:auto;vertical-align:middle}
+#paper.env{min-height:0;display:block;position:relative;padding:0;overflow:hidden}
+.ev-r{position:absolute;left:4%;top:7%;width:46%;display:flex;gap:10px;align-items:flex-start;font-size:.62em;line-height:1.35;color:#333}
+.ev-r b{color:var(--c);font-size:1.25em;text-transform:uppercase}
+.ev-r .lg{width:3.6em;height:3.6em;font-size:.9em}
+.ev-d{position:absolute;left:36%;top:38%;width:58%;line-height:1.35}
+.ev-l{font-size:.7em;color:#666}
+.ev-n{font-size:1.25em;font-weight:700}
+.ev-t{position:absolute;right:4%;top:6%;border:2px solid var(--c);color:var(--c);padding:3px 12px;font-weight:700;text-transform:uppercase;font-size:.8em}
 @media print{#paper img{outline:none!important}}
 select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);font:inherit;font-size:14px;max-width:100%}
 @media print{body *{visibility:hidden}#paper,#paper *{visibility:visible}#paper{position:absolute;left:0;top:0;max-width:none;box-shadow:none}.noprint{display:none}}
 </style>
+<style id="pg"></style>
 </head>
 <body>
 <div class="wrap">
 <header class="top noprint">
- <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.5</span><span class="sp"></span>
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.6</span><span class="sp"></span>
 </header>
 
 <details class="card noprint" id="qs" open>
- <summary>⚡ Inicio rápido (7 pasos)</summary>
+ <summary>⚡ Inicio rápido (8 pasos)</summary>
  <ol>
   <li>Completa los <b>datos de tu empresa</b>: logo, slogan, dirección, teléfonos y firma. Se guardan en tu navegador.</li>
   <li>Elige una <b>plantilla</b>: auspicio, cotización, presupuesto, publicidad y más.</li>
   <li>Llena los campos: la carta se actualiza sola. También puedes hacer clic y escribir directamente sobre ella.</li>
   <li>Cuando termines de configurar, pulsa <b>Listo: ocultar configuración</b> para ver la carta más grande. Vuelve a mostrarla con el botón ⚙️.</li>
   <li>Usa la barra de edición sobre la carta para dar formato al texto (negrita, tamaño, color, listas) e insertar imágenes. Haz clic en una imagen para cambiar su tamaño.</li>
+  <li>Para rotular el sobre, pulsa <b>✉️ Modo sobre</b>: el remitente sale de tus datos de empresa y el destinatario de la carta. Agrega la dirección y pulsa Imprimir; la página se ajusta al tamaño del sobre.</li>
   <li>Para reutilizar una carta, escribe un nombre y pulsa <b>Guardar como plantilla</b>. Luego la encuentras en <b>Mis plantillas</b>.</li>
   <li>Pulsa <b>Imprimir / PDF</b> o <b>Copiar texto</b> para pegarlo en Word o en un correo.</li>
  </ol>
@@ -89,6 +99,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
 </div>
 <div>
  <div class="bar noprint">
+  <button class="btn sec" id="md">✉️ Modo sobre</button>
   <button class="btn sec" id="tg">👁️ Ocultar configuración</button>
   <button class="btn" id="bp">🖨️ Imprimir / PDF</button>
   <button class="btn sec" id="bc">📋 Copiar texto</button>
@@ -107,7 +118,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
   <input type="file" id="imf" accept="image/*" hidden>
  </div>
  <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
- <div class="foot noprint">Plantillas de cartas comerciales · versión 1.5</div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.6</div>
 </div>
 </div>
 </div>
@@ -161,6 +172,7 @@ function $(id){return document.getElementById(id)}
 
 function tplButtons(){$("tpls").innerHTML=T.map(function(t,k){return '<button data-k="'+k+'" class="'+(k==cur?"on":"")+'"><span>'+t.i+'</span>'+t.n+'</button>'}).join("")}
 function fieldForm(){
+ if(MODE=="env"){envForm();return}
  var t=T[cur];
  $("fields").innerHTML=t.f.map(function(f){return '<label>'+f[1]+'</label><input data-f="'+f[0]+'" value="'+esc(V[cur][f[0]])+'">'}).join("")+'<label>'+(t.n=="Carta en blanco"?"Cuerpo de la carta":"Texto adicional (opcional)")+'</label><textarea data-f="cuerpo" rows="'+(t.n=="Carta en blanco"?10:5)+'" placeholder="Escribe aquí el texto de tu carta. Cada línea nueva será un párrafo.">'+esc(V[cur].cuerpo||"")+'</textarea>';
  $("rowbtn").innerHTML=t.tb?'<button class="btn sec" id="ar">+ Fila</button><button class="btn sec" id="dr">− Fila</button>':"";
@@ -172,6 +184,7 @@ function coForm(){
 function save(){try{localStorage.setItem("plt_co",JSON.stringify(CO))}catch(e){}}
 
 function render(){
+ applyMode();if(MODE=="env"){envRender();return}
  var t=T[cur],v=V[cur],L={};
  t.f.forEach(function(f){L[f[0]]=f[1]});
  var g=function(k){var x=(v[k]||"").trim();return x?esc(x):"["+esc(L[k])+"]"};
@@ -205,6 +218,7 @@ document.addEventListener("click",function(e){
  if(b.id=="ar"&&k){ITM[k].push(["Nuevo ítem",1,0]);render()}
  if(b.id=="dr"&&k&&ITM[k].length>1){ITM[k].pop();render()}
  if(b.id=="br"){V[cur]={};T[cur].f.forEach(function(f){V[cur][f[0]]=f[2]||""});if(k)ITM[k]=ITEMS[k].map(function(r){return r.slice()});fieldForm();render()}
+ if(b.id=="md"){MODE=MODE=="env"?"carta":"env";fieldForm();render();return}
  if(b.dataset.x){edCmd(b.dataset.x);return}
  if(b.id=="bs"){saveTpl();return}
  if(b.dataset.u!==undefined){useTpl(+b.dataset.u);return}
@@ -219,6 +233,7 @@ document.addEventListener("click",function(e){
 document.addEventListener("input",function(e){
  var el=e.target;
  if(el.dataset.f){V[cur][el.dataset.f]=el.value;render();return}
+ if(el.dataset.e){E[el.dataset.e]=el.value;render();return}
  if(el.dataset.c){CO[el.dataset.c]=el.value;save();render();return}
  if(el.id=="col"){CO.color=el.value;save();render();return}
  var c=el.closest&&el.closest("[data-k][data-i]");
@@ -249,9 +264,9 @@ function saveTpl(){
 }
 function useTpl(i){
  var s=SV[i];if(!s)return;
- cur=s.cur;V[cur]=JSON.parse(JSON.stringify(s.v));var k=T[cur].tb;if(k&&s.items)ITM[k]=JSON.parse(JSON.stringify(s.items));
+ MODE="carta";cur=s.cur;V[cur]=JSON.parse(JSON.stringify(s.v));var k=T[cur].tb;if(k&&s.items)ITM[k]=JSON.parse(JSON.stringify(s.items));
  tplButtons();fieldForm();render();
- bodyNodes().forEach(function(n){n.remove()});
+ if(s.body)bodyNodes().forEach(function(n){n.remove()});
  $("paper").querySelector(".ft").insertAdjacentHTML("beforebegin",s.body);
  note("Plantilla cargada ✓");
 }
@@ -293,6 +308,32 @@ document.addEventListener("click",function(e){
  var t=e.target;clearImg();
  if(t.tagName=="IMG"&&t.classList.contains("uimg")){IMS=t;t.style.outline="2px solid #2b7cd3"}
 });
+var MODE="carta",E={addr:"",tel:"",nota:"",size:"n10"};
+var SZ={n10:[24.1,10.5,"Sobre carta n.º 10 (24,1 × 10,5 cm)",18],c5:[22.9,16.2,"Sobre C5 (22,9 × 16,2 cm)",22],c4:[32.4,22.9,"Sobre C4 / A4 (32,4 × 22,9 cm)",26]};
+function applyMode(){
+ var p=$("paper"),e=MODE=="env",z=SZ[E.size];
+ p.classList.toggle("env",e);
+ p.style.aspectRatio=e?z[0]+"/"+z[1]:"";
+ p.style.fontSize=e?z[3]+"px":"";
+ $("pg").textContent=e?"@page{size:"+z[0]+"cm "+z[1]+"cm;margin:0}":"";
+ $("md").textContent=e?"📄 Volver a la carta":"✉️ Modo sobre";
+}
+function envForm(){
+ var v=V[cur],o=Object.keys(SZ).map(function(k){return '<option value="'+k+'"'+(E.size==k?" selected":"")+'>'+SZ[k][2]+'</option>'}).join("");
+ $("fields").innerHTML='<p style="font-size:12px;color:var(--mu);margin:0">El remitente se toma de «Datos de mi empresa». El destinatario se toma de la carta.</p>'+
+ [["dest","Destinatario"],["cargo","Cargo"],["ent","Empresa o institución"]].map(function(f){return '<label>'+f[1]+'</label><input data-f="'+f[0]+'" value="'+esc(v[f[0]]||"")+'">'}).join("")+
+ '<label>Dirección del destinatario</label><textarea data-e="addr" rows="3" placeholder="Calle, n.º, zona, ciudad">'+esc(E.addr)+'</textarea><label>Teléfono del destinatario (opcional)</label><input data-e="tel" value="'+esc(E.tel)+'"><label>Sello o aviso (opcional)</label><input data-e="nota" placeholder="URGENTE, CONFIDENCIAL…" value="'+esc(E.nota)+'"><label>Tamaño del sobre</label><select data-e="size" style="width:100%">'+o+'</select>';
+ $("rowbtn").innerHTML="";
+}
+function envRender(){
+ var v=V[cur],p=$("paper"),d=function(k){return (v[k]||"").trim()};
+ p.style.setProperty("--c",CO.color);
+ var h='<div class="ev-r"><div class="lg">'+(CO.logo?'<img alt="Logo" src="'+CO.logo+'">':"LOGO")+'</div><div><b>'+esc(CO.name)+'</b><br><i>'+esc(CO.slogan)+'</i><br>'+esc(CO.addr)+" · "+esc(CO.city)+'<br>'+esc(CO.tel)+'<br>'+esc(CO.mail)+" | "+esc(CO.web)+'</div></div>';
+ h+='<div class="ev-d"><div class="ev-l">Señor(a):</div><div class="ev-n">'+(esc(d("dest"))||"[Destinatario]")+'</div>'+(d("cargo")?'<div>'+esc(d("cargo"))+'</div>':"")+(d("ent")?'<div>'+esc(d("ent"))+'</div>':"")+(E.addr.trim()?'<div>'+esc(E.addr.trim()).replace(/\n/g,"<br>")+'</div>':'<div style="color:#888">[Dirección del destinatario]</div>')+(E.tel.trim()?'<div>Tel.: '+esc(E.tel)+'</div>':"")+'</div>';
+ if(E.nota.trim())h+='<div class="ev-t">'+esc(E.nota)+'</div>';
+ p.innerHTML=h;SR=null;IMS=null;
+}
+document.addEventListener("input",function(e){if(e.target.dataset&&e.target.dataset.e=="size"&&0){}});
 init();tplButtons();fieldForm();coForm();render();renderSaved();
 </script>
 </body>

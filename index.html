@@ -63,7 +63,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
 <body>
 <div class="wrap">
 <header class="top noprint">
- <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.4</span><span class="sp"></span>
+ <h1>📝 Plantillas de cartas comerciales</h1><span class="ver">v1.5</span><span class="sp"></span>
 </header>
 
 <details class="card noprint" id="qs" open>
@@ -93,7 +93,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
   <button class="btn" id="bp">🖨️ Imprimir / PDF</button>
   <button class="btn sec" id="bc">📋 Copiar texto</button>
   <button class="btn sec" id="br">↺ Restablecer plantilla</button>
-  <input id="sn" placeholder="Nombre para guardar" style="width:170px"><button class="btn sec" id="bs">💾 Guardar como plantilla</button><select id="ss"><option value="">📂 Mis plantillas…</option></select>
+  <input id="sn" placeholder="Nombre de la plantilla" style="width:170px"><label style="display:inline-flex;align-items:center;gap:4px;margin:0;font-size:13px;color:var(--tx)"><input type="checkbox" id="sd" checked style="width:auto"> Fecha y hora</label><button class="btn sec" id="bs">💾 Guardar como plantilla</button><select id="ss"><option value="">📂 Mis plantillas…</option></select>
   <span id="msg" style="align-self:center;color:var(--mu);font-size:13px"></span>
  </div>
  <div class="bar noprint ed" id="ed">
@@ -107,7 +107,7 @@ select{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(-
   <input type="file" id="imf" accept="image/*" hidden>
  </div>
  <div class="pwrap"><div id="paper" contenteditable="true" spellcheck="true"></div></div>
- <div class="foot noprint">Plantillas de cartas comerciales · versión 1.4</div>
+ <div class="foot noprint">Plantillas de cartas comerciales · versión 1.5</div>
 </div>
 </div>
 </div>
@@ -243,7 +243,7 @@ function renderSaved(){
 }
 function bodyNodes(){var a=[],n=$("paper").querySelector(".dt");n=n&&n.nextElementSibling;while(n&&!n.classList.contains("ft")){a.push(n);n=n.nextElementSibling}return a}
 function saveTpl(){
- var nm=$("sn").value.trim()||(T[cur].n+" · "+new Date().toLocaleDateString("es")),k=T[cur].tb;
+ var base=$("sn").value.trim()||T[cur].n,now=new Date(),st=now.toLocaleDateString("es")+" "+now.toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"}),nm=$("sd").checked?base+" · "+st:base,k=T[cur].tb;
  clearImg();SV.push({name:nm,cur:cur,v:JSON.parse(JSON.stringify(V[cur])),items:k?JSON.parse(JSON.stringify(ITM[k])):null,body:bodyNodes().map(function(n){return n.outerHTML}).join("")});
  persist();renderSaved();$("sn").value="";note("Plantilla guardada ✓");
 }
